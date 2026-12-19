@@ -3,13 +3,14 @@ name: iOS Build
 on:
   push:
     branches: [ main, master ]
-  pull_request:
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: macos-14
-    timeout-minutes: 40
+    # 注意：macos-14 / macos-latest 在当前账号下会被解析成 arm64 配置而直接被取消，
+    # 实测 macos-15（标准机）可用。
+    runs-on: macos-15
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -17,17 +18,16 @@ jobs:
 
       - name: Show toolchain
         run: |
+          sw_vers
           xcodebuild -version
           swift --version
 
-      - name: Install XcodeGen
+      - name: Ensure Xcode project exists
         run: |
-          brew install xcodegen || brew upgrade xcodegen
-          xcodegen --version
-
-      - name: Generate Xcode project
-        run: |
-          xcodegen generate
+          if [ ! -d TianYan.xcodeproj ]; then
+            brew install xcodegen
+            xcodegen generate
+          fi
           ls -la
 
       - name: Build (no codesign)
@@ -43,21 +43,19 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            build 2>&1 | tee build.log | tail -n 200
+            build 2>&1 | tee build.log | tail -n 120
 
       - name: Package unsigned IPA
         if: success()
         run: |
           APP="build/Build/Products/Release-iphoneos/TianYan.app"
           if [ ! -d "$APP" ]; then echo "未找到 $APP"; exit 1; fi
-          rm -rf Payload TianYan.ipa
+          rm -rf Payload TianYan-unsigned.ipa
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -qry TianYan-unsigned.ipa Payload
           ls -lh TianYan-unsigned.ipa
-          echo "--- appex ---"
           ls -la "$APP/PlugIns" || true
-          unzip -l TianYan-unsigned.ipa | head -n 20
 
       - name: Upload IPA
         if: success()
