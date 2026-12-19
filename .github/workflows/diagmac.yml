@@ -1,0 +1,16 @@
+name: DiagMac
+
+on:
+  workflow_dispatch:
+
+jobs:
+  m14:
+    runs-on: macos-14
+    timeout-minutes: 5
+    steps:
+      - run: uname -a; xcodebuild -version
+  mlatest:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - run: uname -a; xcodebuild -version
