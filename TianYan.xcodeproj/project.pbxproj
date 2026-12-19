@@ -1,0 +1,569 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0BD816614F56350807D2AB1F /* IntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5530E339DBE118E5125C8DED /* IntroView.swift */; };
+		130B713E374B93408429C370 /* OverlayCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475B20DBD63C2764815179C4 /* OverlayCanvasView.swift */; };
+		17A703EC53E4B52416D7C4B8 /* DetectionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C69D73A3E101C99FBC1782C /* DetectionEngine.swift */; };
+		19F2CB34AF061F3C98D2A80F /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A3FB98ACA51C6651B30CC1C /* MainView.swift */; };
+		2ADCE15355262BEF362E710E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837DB90C5A0231D5A0E17DDD /* AppDelegate.swift */; };
+		2C7E64C75240F0486FEACB93 /* ControlPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 580F66EE4DCAA4CA26E8E839 /* ControlPanel.swift */; };
+		3A52397D04DC08727775B312 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1093C727F39C40680BF95E48 /* Theme.swift */; };
+		446FCAA86D640C340B523979 /* FloatingBall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D62041FA42C60085E4C0036 /* FloatingBall.swift */; };
+		449FB42C027EAEDB48178CFD /* OverlayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 583338925E964BCF84A17536 /* OverlayCoordinator.swift */; };
+		4552173AF19DA83586E0482A /* OverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF845861D1BE6327660FDB21 /* OverlayWindow.swift */; };
+		484B4E3DD57B36D3B8F9DA37 /* SharedFrameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23521FE58ACD647C0B68FAE6 /* SharedFrameStore.swift */; };
+		4937898AD096F86CDEF51518 /* ColorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF26AF036BEF8968D3A07F2 /* ColorSettings.swift */; };
+		5A3C3F8B205CC90998E60FBB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 56E979D1DD9A79154CF03D13 /* Foundation.framework */; };
+		5B79FD4653D0D03166550FF5 /* OverlayLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 871FAE78E59F9A0A8BBB3087 /* OverlayLoader.m */; };
+		836AF3C39C99E01E450F1F3E /* TianYanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79220FB44B844FA9EF2C8617 /* TianYanApp.swift */; };
+		89161B2E171D7462F1E8E1D7 /* RadarRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E79BEFF42416342A1C8A62D /* RadarRenderer.swift */; };
+		915743EC8BDA09D28238FA35 /* ColorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF26AF036BEF8968D3A07F2 /* ColorSettings.swift */; };
+		97F42683E1B9BE29F486BE15 /* PIPRadarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14460F03BBFA2E3D0A3C2CC1 /* PIPRadarController.swift */; };
+		A63AB7EDA173F5663A0F0DF1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 56E979D1DD9A79154CF03D13 /* Foundation.framework */; };
+		AE07CA0DBF92C23E625DFBD2 /* SharedFrameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23521FE58ACD647C0B68FAE6 /* SharedFrameStore.swift */; };
+		AEF3860DCE3814E8C9C99893 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 225F4B62972EA2821849E017 /* ContentView.swift */; };
+		B62F9171CF281273BAEA5646 /* TianYanBroadcast.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 139A8F5597D4ADB5D20C4F0A /* TianYanBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CF45B08F05DB52C273CD6AA8 /* DetectionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C69D73A3E101C99FBC1782C /* DetectionEngine.swift */; };
+		D9B0BC4813D73959BE1DE564 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFD10378A44A05AC719D73 /* AppState.swift */; };
+		E1EB8745D077660078140C64 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04FCD7B3E2D5B55EFE4355EE /* SampleHandler.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FBA7EEDB8BC3C1A80E5C47A0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5D0FFE91B75021366078DDA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2F22E81C1C42E1C39D8C1A46;
+			remoteInfo = TianYanBroadcast;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5BA632F2266DD535EBB820C9 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B62F9171CF281273BAEA5646 /* TianYanBroadcast.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0266BED50BCC03E88D694A51 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		04FCD7B3E2D5B55EFE4355EE /* SampleHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		07B205B6E7F6E6B4D72C3E76 /* TianYanBroadcast.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = TianYanBroadcast.entitlements; sourceTree = "<group>"; };
+		1093C727F39C40680BF95E48 /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		139A8F5597D4ADB5D20C4F0A /* TianYanBroadcast.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TianYanBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		14460F03BBFA2E3D0A3C2CC1 /* PIPRadarController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PIPRadarController.swift; sourceTree = "<group>"; };
+		1C69D73A3E101C99FBC1782C /* DetectionEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DetectionEngine.swift; sourceTree = "<group>"; };
+		225F4B62972EA2821849E017 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		23521FE58ACD647C0B68FAE6 /* SharedFrameStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedFrameStore.swift; sourceTree = "<group>"; };
+		29C3F1AE3D2D3058F444E519 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		322BDBEACB7FDB3F6ACBBFBE /* TianYan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TianYan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3C945F0E2E86ECE63009B605 /* TianYan.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = TianYan.entitlements; sourceTree = "<group>"; };
+		3E79BEFF42416342A1C8A62D /* RadarRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadarRenderer.swift; sourceTree = "<group>"; };
+		475B20DBD63C2764815179C4 /* OverlayCanvasView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OverlayCanvasView.swift; sourceTree = "<group>"; };
+		5530E339DBE118E5125C8DED /* IntroView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IntroView.swift; sourceTree = "<group>"; };
+		56E979D1DD9A79154CF03D13 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		580F66EE4DCAA4CA26E8E839 /* ControlPanel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ControlPanel.swift; sourceTree = "<group>"; };
+		583338925E964BCF84A17536 /* OverlayCoordinator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OverlayCoordinator.swift; sourceTree = "<group>"; };
+		5D62041FA42C60085E4C0036 /* FloatingBall.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FloatingBall.swift; sourceTree = "<group>"; };
+		79220FB44B844FA9EF2C8617 /* TianYanApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TianYanApp.swift; sourceTree = "<group>"; };
+		7A3FB98ACA51C6651B30CC1C /* MainView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		837DB90C5A0231D5A0E17DDD /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		871FAE78E59F9A0A8BBB3087 /* OverlayLoader.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = OverlayLoader.m; sourceTree = "<group>"; };
+		AF845861D1BE6327660FDB21 /* OverlayWindow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OverlayWindow.swift; sourceTree = "<group>"; };
+		BEF26AF036BEF8968D3A07F2 /* ColorSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ColorSettings.swift; sourceTree = "<group>"; };
+		E2EFD10378A44A05AC719D73 /* AppState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		06CC23AED6D9A85084915073 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A63AB7EDA173F5663A0F0DF1 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6C48CA8CA57B9AB18D3DC64B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A3C3F8B205CC90998E60FBB /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1F15A944C5CEAB4528FE362A /* Broadcast */ = {
+			isa = PBXGroup;
+			children = (
+				04FCD7B3E2D5B55EFE4355EE /* SampleHandler.swift */,
+				0266BED50BCC03E88D694A51 /* Info.plist */,
+				07B205B6E7F6E6B4D72C3E76 /* TianYanBroadcast.entitlements */,
+			);
+			name = Broadcast;
+			path = Broadcast;
+			sourceTree = "<group>";
+		};
+		2E6A5E9972FF7553C1B08345 = {
+			isa = PBXGroup;
+			children = (
+				7783AE53013CEECF6EE7CC5D /* Products */,
+				4DFBD9DC1C123988290C3C18 /* Frameworks */,
+				909152BF1EFB82B7FCAE973A /* TianYan */,
+				C2D204C685AEEDB4EEFB94A8 /* Shared */,
+				1F15A944C5CEAB4528FE362A /* Broadcast */,
+			);
+			sourceTree = "<group>";
+		};
+		4DFBD9DC1C123988290C3C18 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				866CB54A5EB4089521545ED3 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		65515DABB0E727EFE592B630 /* Overlay */ = {
+			isa = PBXGroup;
+			children = (
+				AF845861D1BE6327660FDB21 /* OverlayWindow.swift */,
+				5D62041FA42C60085E4C0036 /* FloatingBall.swift */,
+				580F66EE4DCAA4CA26E8E839 /* ControlPanel.swift */,
+				475B20DBD63C2764815179C4 /* OverlayCanvasView.swift */,
+				583338925E964BCF84A17536 /* OverlayCoordinator.swift */,
+				871FAE78E59F9A0A8BBB3087 /* OverlayLoader.m */,
+			);
+			name = Overlay;
+			path = Overlay;
+			sourceTree = "<group>";
+		};
+		7783AE53013CEECF6EE7CC5D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				322BDBEACB7FDB3F6ACBBFBE /* TianYan.app */,
+				139A8F5597D4ADB5D20C4F0A /* TianYanBroadcast.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		866CB54A5EB4089521545ED3 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				56E979D1DD9A79154CF03D13 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		909152BF1EFB82B7FCAE973A /* TianYan */ = {
+			isa = PBXGroup;
+			children = (
+				65515DABB0E727EFE592B630 /* Overlay */,
+				79220FB44B844FA9EF2C8617 /* TianYanApp.swift */,
+				837DB90C5A0231D5A0E17DDD /* AppDelegate.swift */,
+				E2EFD10378A44A05AC719D73 /* AppState.swift */,
+				225F4B62972EA2821849E017 /* ContentView.swift */,
+				7A3FB98ACA51C6651B30CC1C /* MainView.swift */,
+				1093C727F39C40680BF95E48 /* Theme.swift */,
+				5530E339DBE118E5125C8DED /* IntroView.swift */,
+				3E79BEFF42416342A1C8A62D /* RadarRenderer.swift */,
+				14460F03BBFA2E3D0A3C2CC1 /* PIPRadarController.swift */,
+				29C3F1AE3D2D3058F444E519 /* Info.plist */,
+				3C945F0E2E86ECE63009B605 /* TianYan.entitlements */,
+			);
+			name = TianYan;
+			path = TianYan;
+			sourceTree = "<group>";
+		};
+		C2D204C685AEEDB4EEFB94A8 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				BEF26AF036BEF8968D3A07F2 /* ColorSettings.swift */,
+				1C69D73A3E101C99FBC1782C /* DetectionEngine.swift */,
+				23521FE58ACD647C0B68FAE6 /* SharedFrameStore.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2F22E81C1C42E1C39D8C1A46 /* TianYanBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1E5E535E229677719FDF4B3 /* Build configuration list for PBXNativeTarget "TianYanBroadcast" */;
+			buildPhases = (
+				5BA99237D78EFB0F0F917ADD /* Sources */,
+				06CC23AED6D9A85084915073 /* Frameworks */,
+				8CBE6D3FF4AEF2B5AC403587 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TianYanBroadcast;
+			productName = TianYanBroadcast;
+			productReference = 139A8F5597D4ADB5D20C4F0A /* TianYanBroadcast.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3644278FB0F34D98221BB7F5 /* TianYan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E957E5E2366E7DC505D08F44 /* Build configuration list for PBXNativeTarget "TianYan" */;
+			buildPhases = (
+				FA1DBA5B20B2DF2E1FEAE306 /* Sources */,
+				6C48CA8CA57B9AB18D3DC64B /* Frameworks */,
+				6B6FE795427CB9DDA6063E78 /* Resources */,
+				5BA632F2266DD535EBB820C9 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				987D94692020452467F1C45A /* PBXTargetDependency */,
+			);
+			name = TianYan;
+			productName = TianYan;
+			productReference = 322BDBEACB7FDB3F6ACBBFBE /* TianYan.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F5D0FFE91B75021366078DDA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 40FA8A54B5B8346383F2AAD6 /* Build configuration list for PBXProject "TianYan" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2E6A5E9972FF7553C1B08345;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 7783AE53013CEECF6EE7CC5D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3644278FB0F34D98221BB7F5 /* TianYan */,
+				2F22E81C1C42E1C39D8C1A46 /* TianYanBroadcast */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6B6FE795427CB9DDA6063E78 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8CBE6D3FF4AEF2B5AC403587 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5BA99237D78EFB0F0F917ADD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1EB8745D077660078140C64 /* SampleHandler.swift in Sources */,
+				4937898AD096F86CDEF51518 /* ColorSettings.swift in Sources */,
+				CF45B08F05DB52C273CD6AA8 /* DetectionEngine.swift in Sources */,
+				AE07CA0DBF92C23E625DFBD2 /* SharedFrameStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA1DBA5B20B2DF2E1FEAE306 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				836AF3C39C99E01E450F1F3E /* TianYanApp.swift in Sources */,
+				2ADCE15355262BEF362E710E /* AppDelegate.swift in Sources */,
+				D9B0BC4813D73959BE1DE564 /* AppState.swift in Sources */,
+				AEF3860DCE3814E8C9C99893 /* ContentView.swift in Sources */,
+				19F2CB34AF061F3C98D2A80F /* MainView.swift in Sources */,
+				3A52397D04DC08727775B312 /* Theme.swift in Sources */,
+				0BD816614F56350807D2AB1F /* IntroView.swift in Sources */,
+				89161B2E171D7462F1E8E1D7 /* RadarRenderer.swift in Sources */,
+				97F42683E1B9BE29F486BE15 /* PIPRadarController.swift in Sources */,
+				4552173AF19DA83586E0482A /* OverlayWindow.swift in Sources */,
+				446FCAA86D640C340B523979 /* FloatingBall.swift in Sources */,
+				2C7E64C75240F0486FEACB93 /* ControlPanel.swift in Sources */,
+				130B713E374B93408429C370 /* OverlayCanvasView.swift in Sources */,
+				449FB42C027EAEDB48178CFD /* OverlayCoordinator.swift in Sources */,
+				5B79FD4653D0D03166550FF5 /* OverlayLoader.m in Sources */,
+				915743EC8BDA09D28238FA35 /* ColorSettings.swift in Sources */,
+				17A703EC53E4B52416D7C4B8 /* DetectionEngine.swift in Sources */,
+				484B4E3DD57B36D3B8F9DA37 /* SharedFrameStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		987D94692020452467F1C45A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TianYanBroadcast;
+			target = 2F22E81C1C42E1C39D8C1A46 /* TianYanBroadcast */;
+			targetProxy = FBA7EEDB8BC3C1A80E5C47A0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5C8C0F2C7902AE817C646B2B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BB9FCE1BB5669B77B03475E2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Broadcast/TianYanBroadcast.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Broadcast/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cola.tianyan.broadcast;
+				PRODUCT_NAME = TianYanBroadcast;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C626AC7E7DFBE2E7B8660A01 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C8AD5B0101432DFB1531ED0F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Broadcast/TianYanBroadcast.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Broadcast/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cola.tianyan.broadcast;
+				PRODUCT_NAME = TianYanBroadcast;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FA5B1FB4EF30308A72C9993C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = TianYan/TianYan.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TianYan/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.cola.tianyan;
+				PRODUCT_NAME = TianYan;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FF8D2E66C2AE1194BB712A30 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = TianYan/TianYan.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TianYan/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.cola.tianyan;
+				PRODUCT_NAME = TianYan;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		40FA8A54B5B8346383F2AAD6 /* Build configuration list for PBXProject "TianYan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C8C0F2C7902AE817C646B2B /* Debug */,
+				C626AC7E7DFBE2E7B8660A01 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1E5E535E229677719FDF4B3 /* Build configuration list for PBXNativeTarget "TianYanBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C8AD5B0101432DFB1531ED0F /* Release */,
+				BB9FCE1BB5669B77B03475E2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E957E5E2366E7DC505D08F44 /* Build configuration list for PBXNativeTarget "TianYan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF8D2E66C2AE1194BB712A30 /* Release */,
+				FA5B1FB4EF30308A72C9993C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F5D0FFE91B75021366078DDA /* Project object */;
+}

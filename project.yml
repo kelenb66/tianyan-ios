@@ -1,0 +1,110 @@
+name: TianYan
+
+options:
+  bundleIdPrefix: com.cola
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CLANG_ENABLE_MODULES: YES
+
+targets:
+
+  # ---------------------------------------------------------------
+  # 主 App：开场动画 + 主界面 + 画中画雷达 + （可选）越狱悬浮层
+  # ---------------------------------------------------------------
+  TianYan:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: TianYan
+        excludes:
+          - "Info.plist"
+          - "TianYan.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: TianYan
+        PRODUCT_BUNDLE_IDENTIFIER: com.cola.tianyan
+        INFOPLIST_FILE: TianYan/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: TianYan/TianYan.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        #
+        # 越狱 / TrollStore 打包时，把下面两行注释打开（同时给 ObjC 也加宏）：
+        # SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) JAILBREAK_OVERLAY"
+        # OTHER_CFLAGS: "$(inherited) -DJAILBREAK_OVERLAY"
+        #
+    dependencies:
+      - target: TianYanBroadcast
+        embed: true
+        codeSign: true
+
+  # ---------------------------------------------------------------
+  # Broadcast 上传扩展：ReplayKit 取流 + 帧差检测 + 写共享内存
+  # ---------------------------------------------------------------
+  TianYanBroadcast:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Broadcast
+        excludes:
+          - "Info.plist"
+          - "TianYanBroadcast.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: TianYanBroadcast
+        PRODUCT_BUNDLE_IDENTIFIER: com.cola.tianyan.broadcast
+        INFOPLIST_FILE: Broadcast/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Broadcast/TianYanBroadcast.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+
+# ---------------------------------------------------------------
+# 可选：把悬浮层单独编成 dylib 注入 SpringBoard / 目标 App
+# 用法：取消下面整段的注释后 xcodegen generate，
+#      再把产物 TianYanOverlay.dylib 放进 TrollStore 注入目录。
+# ---------------------------------------------------------------
+#  TianYanOverlay:
+#    type: dynamic-library
+#    platform: iOS
+#    deploymentTarget: "16.0"
+#    sources:
+#      - path: TianYan/Overlay
+#      - path: Shared
+#    settings:
+#      base:
+#        PRODUCT_NAME: TianYanOverlay
+#        PRODUCT_BUNDLE_IDENTIFIER: com.cola.tianyan.overlay
+#        MACH_O_TYPE: mh_dylib
+#        DYLIB_INSTALL_NAME_BASE: "@executable_path"
+#        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) JAILBREAK_OVERLAY"
+#        OTHER_CFLAGS: "$(inherited) -DJAILBREAK_OVERLAY"
+#        APPLICATION_EXTENSION_API_ONLY: NO
+
+schemes:
+  TianYan:
+    build:
+      targets:
+        TianYan: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+    test:
+      config: Debug

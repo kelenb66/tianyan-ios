@@ -1,0 +1,76 @@
+name: iOS Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Install XcodeGen
+        run: |
+          brew install xcodegen || brew upgrade xcodegen
+          xcodegen --version
+
+      - name: Generate Xcode project
+        run: |
+          xcodegen generate
+          ls -la
+
+      - name: Build (no codesign)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project TianYan.xcodeproj \
+            -scheme TianYan \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee build.log | tail -n 200
+
+      - name: Package unsigned IPA
+        if: success()
+        run: |
+          APP="build/Build/Products/Release-iphoneos/TianYan.app"
+          if [ ! -d "$APP" ]; then echo "未找到 $APP"; exit 1; fi
+          rm -rf Payload TianYan.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry TianYan-unsigned.ipa Payload
+          ls -lh TianYan-unsigned.ipa
+          echo "--- appex ---"
+          ls -la "$APP/PlugIns" || true
+          unzip -l TianYan-unsigned.ipa | head -n 20
+
+      - name: Upload IPA
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TianYan-unsigned-ipa
+          path: TianYan-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: warn

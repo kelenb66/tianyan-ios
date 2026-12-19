@@ -1,0 +1,63 @@
+天眼 TianYan iOS —— 编译说明（转给别人看这一页就够）
+=====================================================
+工程信息：项目 TianYan ／ Bundle ID com.cola.tianyan ／ 最低 iOS 16.0 ／ 署名 by可乐
+结构：TianYan(主 App) + TianYanBroadcast(录屏扩展) + Shared(共用检测/共享内存/颜色)
+
+
+一、最快的方式：有一台 Mac（约 3 分钟）
+-----------------------------------------------------
+包里已经自带现成的 TianYan.xcodeproj，不需要 Homebrew，也不需要 xcodegen。
+
+A. 想直接装到手机（真机调试）
+1. 解压后双击 TianYan.xcodeproj，Xcode 自动打开
+2. Xcode 顶部选 TianYan scheme，点左边项目 → Signing & Capabilities →
+   Team 选自己的 Apple ID（没有就在 Xcode 里添加，免费）
+3. 把 App Group 换成自己账号下唯一的 group.xxx.tianyan（3 处，见下方报错对照）
+4. 手机插上，选设备，⌘R 运行
+
+B. 想出未签名 ipa（TrollStore 用，不需要任何证书）
+1. 双击「一键编译.command」（第一次提示来自身份不明 → 右键 → 打开）
+2. 脚本自动：检查 Xcode → 免签名编译 → 打包 → 同目录出现 TianYan-unsigned.ipa
+3. 想改工程结构再重新生成时才需要 xcodegen（可选的 tools/gen_xcodeproj.rb 也能生成）
+
+前置条件：macOS 13 以上 + Xcode（App Store 免费，约 10GB）。仅此一项。
+
+
+二、常见报错对照
+-----------------------------------------------------
+xcodegen: command not found        → brew install xcodegen
+Signing for "TianYan" requires...  → 加参数 CODE_SIGNING_ALLOWED=NO（一键脚本已带）
+Provisioning profile doesn't...    → 同上，未签名编译不用证书
+"App Group 不存在 / entitlement"   → 把 group.com.cola.tianyan 换成自己账号下唯一名字，
+                                     3 处必须一致：Shared/ColorSettings.swift 的 appGroupID、
+                                     TianYan/TianYan.entitlements、Broadcast/TianYanBroadcast.entitlements
+缺 AppIcon 的黄色警告             → 不影响编译，可以忽略
+App Store 图标/启动图为空          → 同上
+
+
+三、用 GitHub Actions（适合有 GitHub 账号的人，不需要 Mac）
+-----------------------------------------------------
+1. 新建一个空仓库（public 即可，macOS runner 对公开仓库免费）
+2. 把 zip 解压后「天眼iOS 文件夹里面的内容」推到仓库根目录
+   ⚠ 注意：.github/workflows/ios-build.yml 必须在仓库根目录的 .github 下，CI 才会被识别
+3. push 后自动触发 iOS Build（也可在 Actions 页面点 Run workflow）
+4. 约 5 分钟：Actions → 运行记录 → 页面底部 Artifacts → 下载 TianYan-unsigned-ipa
+5. 如果红了：同一页下载 build-log，把最后 50 行发回来定位
+
+
+四、安装到手机
+-----------------------------------------------------
+· 越狱 / TrollStore 设备：未签名 ipa 直接装（最省事）
+· 普通未越狱设备：需要用自己的证书重签（Sideloadly / AltStore），7 天过期
+· 首次打开若提示未受信任：设置 → 通用 → VPN与设备管理 → 信任该开发者
+
+
+五、功能边界（免得白折腾）
+-----------------------------------------------------
+· 免越狱模式 = 录屏扩展 + 画中画小窗雷达，标记只能画在 PiP 小窗里，不能覆盖全屏（系统限制）
+· 全屏悬浮球 + 控制面板 + 全屏标记 = 需要 JAILBREAK_OVERLAY 宏 + 越狱/TrollStore 注入
+  开启方法：project.yml 里那两行注释打开（Swift 宏 + ObjC 宏），并把注释掉的
+  TianYanOverlay dynamic-library target 一起启用，产物 TianYanOverlay.dylib 注入目标进程
+· 检测是纯 CPU 帧差 + 连通域，不依赖 Metal，也不含任何私有符号
+
+by可乐
